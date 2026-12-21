@@ -1,34 +1,63 @@
-# IncidentDesk
+# IncidentDesk — Incident Management System
 
-IncidentDesk is a cloud incident management and response platform. Phase 3 adds the incident lifecycle and an append-only audit trail to the React/Vite and Express/Mongoose foundation, while preserving Phase 2 authentication and role-based user access.
+IncidentDesk is a web application for recording and coordinating engineering incidents. Teams can give each incident an owner, priority, and clear lifecycle state, then review comments and an activity trail in one shared workspace. It is intended for engineering and operations teams that need a dependable view of response work and accountability.
 
 > **Assessment project:** IncidentDesk demonstrates role-based response workflows, transactional incident history, account security, and operational summaries. The app is designed for local evaluation and is not deployed as a hosted service.
 
 Architecture details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The supplied [CodeZero planning and review evidence](docs/CODE0-USAGE.md) is separate from [product screenshots](docs/screenshots/README.md); no running-app screenshots have been supplied yet.
 
+## Problem and approach
+
+When incidents are tracked in scattered messages, ownership can be unclear, acknowledgement and resolution can be delayed, and teams may not know what has already happened. IncidentDesk brings incident details, assignment, status, comments, and recorded actions together so responders can see the current state and review prior activity.
+
+## Features
+
+- Email/password registration and login with Admin, Engineer, and Viewer roles.
+- Incident creation, detail views, severity levels P1–P4, and controlled lifecycle changes.
+- Admin assignment to active Engineers.
+- Incident comments with author attribution and pagination.
+- Timestamped activity/audit history for incident and comment changes.
+- An operational dashboard with incident totals and status/severity summaries.
+- Admin user listing and role management with last-Admin protection.
+- Liveness and database-readiness health endpoints.
+
+The current incident list does not implement search, advanced filters, or list pagination. Comment pagination is implemented.
+
+## Application screenshots
+
+No genuine screenshots of the running application were supplied with this project. The available images document CodeZero/editor activity and are kept in [docs/code0-evidence](docs/CODE0-USAGE.md), not presented as product UI. See [docs/screenshots/README.md](docs/screenshots/README.md) for the views that would be useful to capture for a future assessment update.
+
+## Technology
+
+- **Frontend:** React 19, Vite 8, React Router, Tailwind CSS 4, Axios, Vitest, React Testing Library, Oxlint.
+- **Backend:** Node.js, Express 5, Mongoose 9, MongoDB, JWT, bcryptjs, dotenv, Helmet, CORS, Supertest, Node's test runner.
+
 ## Requirements
 
-- Node.js compatible with Vite 8 and Mongoose 9
+- Node.js 20.19+ or 22.12+ (required by Vite 8)
 - npm
-- A reachable MongoDB instance, including MongoDB Atlas if configured
+- MongoDB configured as a replica set for transactional writes; MongoDB Atlas is suitable when configured for transactions
 
 ## Setup
 
-Install each package independently:
+Clone the public repository and install the client and server packages independently:
 
 ```powershell
+git clone https://github.com/starker111/incidentdesk.git
+Set-Location incidentdesk
+
 cd server
 npm ci
 Copy-Item .env.example .env
 ```
 
-Edit `server/.env` locally. Keep credentials there; do not commit it. The sample file contains no usable JWT secret: its placeholder is rejected at startup. Generate a unique secret and put it in `server/.env`, for example:
+Edit `server/.env` locally. Set `MONGODB_URI`, `FRONTEND_ORIGIN` (normally `http://localhost:5173`), `JWT_SECRET`, and `JWT_EXPIRES_IN`. For a local replica set, a typical non-secret URI is `mongodb://127.0.0.1:27017/incidentdesk?replicaSet=rs0`. Keep credentials in the local `.env`; do not commit it. The sample file contains no usable JWT secret: its placeholder is rejected at startup. Generate a unique secret and put it in `server/.env`, for example:
 
 ```powershell
 node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"
 ```
 
-For local MongoDB, start a single-node replica set named `rs0` and initialize it once; a standalone MongoDB process will not support the Admin role-change transaction used to protect the last Admin.
+For local MongoDB, start a single-node replica set named `rs0` and initialize it once with `mongosh --eval "rs.initiate()"`; a standalone MongoDB process will not support transaction-backed Admin and incident protections.
 
 In a second terminal:
 
