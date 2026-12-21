@@ -1,10 +1,11 @@
 const { readConfig } = require('./config/env')
-const app = require('./app')
+const { createApp } = require('./app')
 const { connectDatabase } = require('./config/database')
 const mongoose = require('mongoose')
 
 async function startServer() {
   const config = readConfig()
+  const app = createApp({ config })
   try {
     await connectDatabase(config.mongodbUri)
   } catch {

@@ -1,7 +1,11 @@
 # Dependencies and generated build output
 **/node_modules/
-client/dist/
-server/coverage/
+**/dist/
+**/build/
+**/coverage/
+**/.nyc_output/
+**/test-results/
+**/playwright-report/
 
 # Local configuration and secrets
 .env
@@ -11,7 +15,26 @@ server/.env
 client/.env
 
 # Logs and operating system files
+**/logs/
 *.log
 npm-debug.log*
 .DS_Store
 Thumbs.db
+desktop.ini
+._*
+
+# Temporary files and local tooling
+*.tmp
+*.temp
+*.swp
+*.swo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.fleet/
+
+# Local MongoDB and generated test data
+**/mongodb-data/
+**/mongo-data/
+**/mongod.lock
+**/mongodb-memory-server*/
