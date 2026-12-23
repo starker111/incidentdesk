@@ -46,7 +46,7 @@ export default function CommentList({ incidentId, refreshKey }) {
       {!loading && !error && comments.length === 0 && <p className="py-4 text-sm text-slate-500">No comments yet.</p>}
       <ol className="space-y-4">
         {comments.map((comment) => (
-          <li key={comment.id} className="rounded-2xl bg-slate-50 p-4">
+          <li key={comment.id} className="rounded-md border border-slate-100 bg-slate-50/70 p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <p className="text-sm font-semibold text-slate-900">{comment.author.name}</p>
               <time className="text-xs text-slate-500" dateTime={comment.createdAt}>{new Date(comment.createdAt).toLocaleString()}</time>
@@ -56,7 +56,7 @@ export default function CommentList({ incidentId, refreshKey }) {
         ))}
       </ol>
       {pagination && pagination.page < pagination.pages && (
-        <button type="button" onClick={() => loadPage(pagination.page + 1, true)} className="mt-4 text-sm font-semibold text-emerald-800 hover:underline">
+        <button type="button" onClick={() => loadPage(pagination.page + 1, true)} className="button button-quiet mt-4">
           Load older comments
         </button>
       )}

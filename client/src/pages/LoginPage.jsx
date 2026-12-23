@@ -10,6 +10,7 @@ export default function LoginPage() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const notice = location.state?.notice
 
   async function handleSubmit(event) {
@@ -27,17 +28,18 @@ export default function LoginPage() {
   }
 
   return (
-    <section className="mx-auto grid min-h-[75vh] max-w-7xl place-items-center px-6 py-16 sm:px-10">
-      <div className="w-full max-w-md rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Welcome back</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">Log in to IncidentDesk</h1>
-        <p className="mt-2 text-sm leading-6 text-slate-600">Pick up where your response team left off.</p>
+    <section className="grid min-h-[calc(100vh-110px)] place-items-center px-4 py-12 sm:px-8">
+      <div className="surface w-full max-w-[420px] p-6 sm:p-8">
+        <span className="brand-mark">ID</span>
+        <p className="page-eyebrow mt-6">Incident operations</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Welcome back</h1>
+        <p className="mt-2 text-sm leading-6 text-slate-600">Log in to your IncidentDesk workspace.</p>
         {notice && <p role="status" className="mt-5 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">{notice}</p>}
-        <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
-          <label className="block text-sm font-medium text-slate-700">Email address<input required type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100" /></label>
-          <label className="block text-sm font-medium text-slate-700">Password<input required type="password" autoComplete="current-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100" /></label>
+        <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
+          <label className="block text-xs font-semibold text-slate-700">Email address<input required type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="field mt-1.5" /></label>
+          <label className="block text-xs font-semibold text-slate-700">Password<span className="relative mt-1.5 block"><input required type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="field pr-16" /><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100">{showPassword ? 'Hide' : 'Show'}</button></span></label>
           {error && <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</p>}
-          <button disabled={submitting} className="w-full rounded-xl bg-slate-950 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-wait disabled:opacity-60">{submitting ? 'Logging in…' : 'Log in'}</button>
+          <button disabled={submitting} className="button button-primary mt-1 w-full disabled:cursor-wait disabled:opacity-60">{submitting ? 'Logging in…' : 'Log in'}</button>
         </form>
         <p className="mt-6 text-center text-sm text-slate-600">New to IncidentDesk? <Link to="/register" className="font-semibold text-emerald-800 hover:underline">Create an account</Link></p>
       </div>

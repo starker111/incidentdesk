@@ -3,17 +3,9 @@ import { useAuth } from '../auth/useAuth'
 
 export default function WorkspacePage() {
   const { user } = useAuth()
-  return (
-    <section className="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:py-16">
-      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Your workspace</p>
-      <div className="mt-3 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div><h1 className="text-4xl font-semibold tracking-[-0.04em]">Welcome, {user.name.split(' ')[0]}.</h1><p className="mt-3 text-slate-600">Your account is ready. Incident response tools will appear here as the next features are added.</p></div>
-        <span className="w-fit rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800">{user.role} access</span>
-      </div>
-      <div className="mt-10 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-        <article className="rounded-3xl bg-slate-950 p-7 text-white sm:p-9"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-300">IncidentDesk account</p><h2 className="mt-4 text-2xl font-semibold">{user.name}</h2><p className="mt-2 text-sm text-slate-300">{user.email}</p><p className="mt-8 max-w-lg text-sm leading-6 text-slate-300">Your role controls which response tools are available. Contact an Admin if you need a different access level.</p></article>
-        <article className="rounded-3xl border border-slate-200 bg-white p-7 sm:p-9"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Response workspace</p><h2 className="mt-4 text-xl font-semibold">Manage incident lifecycle</h2><p className="mt-3 text-sm leading-6 text-slate-600">Review response status, incident ownership, and the append-only activity trail.</p><Link to="/dashboard" className="mt-6 inline-flex rounded-full bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">Open dashboard</Link><Link to="/incidents" className="ml-2 mt-6 inline-flex rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Open incidents</Link>{user.role === 'Admin' && <Link to="/admin/users" className="ml-2 mt-6 inline-flex rounded-full border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Manage users</Link>}</article>
-      </div>
-    </section>
-  )
+  return <section className="page-wrap"><p className="page-eyebrow">Account</p><h1 className="page-title">My workspace</h1><p className="page-description">Your IncidentDesk identity and access level.</p>
+    <div className="mt-6 grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(250px,.7fr)]"><section className="surface p-5 sm:p-6"><h2 className="text-sm font-semibold text-slate-900">Profile</h2><dl className="mt-3"><div className="border-b border-slate-100 py-3"><dt className="text-[11px] text-slate-500">Name</dt><dd className="mt-1 text-sm font-medium text-slate-800">{user.name}</dd></div><div className="border-b border-slate-100 py-3"><dt className="text-[11px] text-slate-500">Email</dt><dd className="mt-1 break-all text-sm font-medium text-slate-800">{user.email}</dd></div><div className="py-3"><dt className="text-[11px] text-slate-500">Role</dt><dd className="mt-1"><span className="badge badge-status">{user.role}</span></dd></div></dl><p className="mt-3 text-xs leading-5 text-slate-500">Your role determines which incident actions are available. Ask an Admin if your access needs to change.</p></section>
+      <section className="surface p-5 sm:p-6"><h2 className="text-sm font-semibold text-slate-900">Response workspace</h2><p className="mt-2 text-xs leading-5 text-slate-600">Open the live overview or browse the incident queue.</p><div className="mt-5 grid gap-2"><Link className="button button-primary justify-between" to="/dashboard">Open overview <span aria-hidden="true">→</span></Link><Link className="button button-quiet justify-between" to="/incidents">Browse incidents <span aria-hidden="true">→</span></Link>{user.role === 'Admin' && <Link className="button button-quiet justify-between" to="/admin/users">Manage user access <span aria-hidden="true">→</span></Link>}</div></section>
+    </div>
+  </section>
 }

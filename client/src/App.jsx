@@ -11,6 +11,7 @@ import IncidentListPage from './features/incidents/IncidentListPage'
 import IncidentFormPage from './features/incidents/IncidentFormPage'
 import IncidentDetailPage from './features/incidents/IncidentDetailPage'
 import DashboardPage from './pages/DashboardPage'
+import { useAuth } from './auth/useAuth'
 
 function NotFoundPage() {
   return <section className="mx-auto max-w-7xl px-6 py-24 sm:px-10"><h1 className="text-3xl font-semibold">Page not found</h1><p className="mt-3 text-slate-600">That IncidentDesk page does not exist.</p></section>
@@ -20,8 +21,18 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <div className="min-h-screen bg-[#f4f5f2] text-slate-950">
+        <ApplicationFrame />
+      </AuthProvider>
+    </BrowserRouter>
+  )
+}
+
+function ApplicationFrame() {
+  const { user, loading } = useAuth()
+  return (
+        <div className={`app-root ${user && !loading ? 'app-root-authenticated' : ''}`}>
           <SiteNavigation />
+          <main className="app-main">
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/login" element={<LoginPage />} />
@@ -41,9 +52,8 @@ export default function App() {
             <Route path="/not-found" element={<NotFoundPage />} />
             <Route path="*" element={<Navigate to="/not-found" replace />} />
           </Routes>
-          <footer className="mx-auto flex max-w-7xl flex-col gap-2 px-6 py-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-10"><span>IncidentDesk · Cloud incident management</span><span>Secure response workspace</span></footer>
+          </main>
+          {!user && <footer className="public-footer"><span>IncidentDesk · Incident operations</span><span>Secure response workspace</span></footer>}
         </div>
-      </AuthProvider>
-    </BrowserRouter>
   )
 }

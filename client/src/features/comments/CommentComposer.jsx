@@ -34,11 +34,11 @@ export default function CommentComposer({ incidentId, disabled, onCreated }) {
         rows={3}
         value={body}
         onChange={(event) => setBody(event.target.value)}
-        className="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100"
+        className="field mt-2 min-h-24 resize-y"
         placeholder="Share an investigation update…"
       />
       {error && <p role="alert" className="mt-2 text-sm text-rose-800">{error}</p>}
-      <button disabled={submitting || !body.trim()} className="mt-3 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50">
+      <button disabled={submitting || !body.trim()} className="button button-primary mt-3 disabled:cursor-not-allowed disabled:opacity-50">
         {submitting ? 'Posting…' : 'Post comment'}
       </button>
     </form>

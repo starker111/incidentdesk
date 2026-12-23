@@ -1,13 +1,9 @@
 export function SeverityBadge({ severity }) {
-  const colors = {
-    P1: 'bg-rose-100 text-rose-800',
-    P2: 'bg-orange-100 text-orange-800',
-    P3: 'bg-amber-100 text-amber-800',
-    P4: 'bg-slate-100 text-slate-700',
-  }
-  return <span className={`rounded-full px-3 py-1 text-xs font-bold ${colors[severity] || colors.P4}`}>{severity}</span>
+  const priority = ['P1', 'P2', 'P3', 'P4'].includes(severity) ? severity : 'P4'
+  return <span className={`badge badge-${priority.toLowerCase()}`}><span aria-hidden="true">{priority === 'P1' ? '▲' : '●'}</span>{priority}</span>
 }
 
 export function StatusBadge({ status }) {
-  return <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700">{status}</span>
+  const resolved = status === 'Resolved' || status === 'Closed'
+  return <span className={`badge ${resolved ? 'badge-resolved' : 'badge-status'}`}><span className="size-1.5 rounded-full bg-current" aria-hidden="true"/>{status}</span>
 }

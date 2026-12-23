@@ -9,6 +9,7 @@ export default function RegisterPage() {
   const [form, setForm] = useState({ name: '', email: '', password: '' })
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -25,17 +26,18 @@ export default function RegisterPage() {
   }
 
   return (
-    <section className="mx-auto grid min-h-[75vh] max-w-7xl place-items-center px-6 py-16 sm:px-10">
-      <div className="w-full max-w-md rounded-[2rem] border border-slate-200 bg-white p-7 shadow-sm sm:p-9">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-800">Start in sync</p>
-        <h1 className="mt-3 text-3xl font-semibold tracking-tight">Create your account</h1>
-        <p className="mt-2 text-sm leading-6 text-slate-600">New accounts begin with Viewer access. An Admin can update your role.</p>
-        <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
-          <label className="block text-sm font-medium text-slate-700">Full name<input required minLength="2" maxLength="80" autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100" /></label>
-          <label className="block text-sm font-medium text-slate-700">Email address<input required type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100" /></label>
-          <label className="block text-sm font-medium text-slate-700">Password<input required type="password" minLength="12" autoComplete="new-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none transition focus:border-emerald-700 focus:ring-2 focus:ring-emerald-100" /><span className="mt-2 block text-xs font-normal text-slate-500">Use at least 12 characters.</span></label>
+    <section className="grid min-h-[calc(100vh-110px)] place-items-center px-4 py-12 sm:px-8">
+      <div className="surface w-full max-w-[420px] p-6 sm:p-8">
+        <span className="brand-mark">ID</span>
+        <p className="page-eyebrow mt-6">Incident operations</p>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Create your account</h1>
+        <p className="mt-2 text-sm leading-6 text-slate-600">New accounts start with Viewer access. An Admin can update your role.</p>
+        <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
+          <label className="block text-xs font-semibold text-slate-700">Full name<input required minLength="2" maxLength="80" autoComplete="name" value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} className="field mt-1.5" /></label>
+          <label className="block text-xs font-semibold text-slate-700">Email address<input required type="email" autoComplete="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} className="field mt-1.5" /></label>
+          <label className="block text-xs font-semibold text-slate-700">Password<span className="relative mt-1.5 block"><input required type={showPassword ? 'text' : 'password'} minLength="12" autoComplete="new-password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} className="field pr-16" /><button type="button" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)} className="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100">{showPassword ? 'Hide' : 'Show'}</button></span><span className="mt-1 block text-[11px] font-normal text-slate-500">Use at least 12 characters.</span></label>
           {error && <p role="alert" className="rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</p>}
-          <button disabled={submitting} className="w-full rounded-xl bg-slate-950 px-5 py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-wait disabled:opacity-60">{submitting ? 'Creating account…' : 'Create account'}</button>
+          <button disabled={submitting} className="button button-primary mt-1 w-full disabled:cursor-wait disabled:opacity-60">{submitting ? 'Creating account…' : 'Create account'}</button>
         </form>
         <p className="mt-6 text-center text-sm text-slate-600">Already have an account? <Link to="/login" className="font-semibold text-emerald-800 hover:underline">Log in</Link></p>
       </div>
